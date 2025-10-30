@@ -3,8 +3,7 @@ import csv
 import random
 
 def main():
-    #ここ変えてください
-    n = 100
+    n = 10000
 
     file_name = "n"+str(n)+".csv"
     save_datas = list()
@@ -24,12 +23,12 @@ def main():
         column.append(i)
         column.append(math.sin(2*math.pi*i/128))
         for j in range(n):
-            rand = boxMuller()
-            # column.append(rand)
+            # rand = boxMuller()
+            rand = (random.random()-0.5)
             sum += rand
         column.append(sum/n)
-        sum = 0
         column.append(sum/n + math.sin(2*math.pi*i/128))
+        sum = 0
 
         save_datas.append(column)
         print(column)
